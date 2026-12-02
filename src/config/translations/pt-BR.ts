@@ -129,6 +129,8 @@ export const ptBR = {
       'Campo preparado para preenchimento na camada de dados (src/data/profile/profile.ts) sem necessidade de alterar componentes.',
     copyEmail: 'Copiar e-mail',
     emailCopied: 'E-mail copiado',
+    openGmail: 'Abrir no Gmail',
+    openEmailClient: 'App de e-mail',
     openLink: 'Acessar',
     languagesNote: 'Idiomas de trabalho',
   },

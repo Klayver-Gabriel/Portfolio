@@ -86,36 +86,56 @@ export function ContactPage() {
 
               {isConfigured && (
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {isEmail && contact.value && (
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(contact.id, contact.value!)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
-                    >
-                      {copiedId === contact.id ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-[var(--status-completed)]" aria-hidden="true" />
-                          <span>{t.contact.emailCopied}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{t.contact.copyEmail}</span>
-                        </>
-                      )}
-                    </button>
-                  )}
+                  {isEmail && contact.value ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(contact.id, contact.value!)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                      >
+                        {copiedId === contact.id ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{t.contact.emailCopied}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{t.contact.copyEmail}</span>
+                          </>
+                        )}
+                      </button>
 
-                  {(contact.url || (isEmail && contact.value)) && (
-                    <a
-                      href={contact.url ?? `mailto:${contact.value}`}
-                      target={isEmail ? undefined : '_blank'}
-                      rel={isEmail ? undefined : 'noopener noreferrer'}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-semibold text-slate-950"
-                    >
-                      <span>{t.contact.openLink}</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.value)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+                      >
+                        <span>{t.contact.openGmail}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+
+                      <a
+                        href={`mailto:${contact.value}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t.contact.openEmailClient}</span>
+                      </a>
+                    </>
+                  ) : (
+                    contact.url && (
+                      <a
+                        href={contact.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-1.5 text-xs font-semibold text-slate-950"
+                      >
+                        <span>{t.contact.openLink}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )
                   )}
                 </div>
               )}

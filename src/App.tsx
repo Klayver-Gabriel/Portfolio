@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import type { Project } from '@/domain/types/portfolio';
 import { SITE_CONFIG } from '@/config/site';
+import { decodeRouteToken } from '@/utils/routeCrypto';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { I18nProvider } from '@/hooks/useI18n';
 import { MainLayout } from '@/app/layouts/MainLayout';
@@ -21,6 +22,23 @@ function ScrollToTop() {
   return null;
 }
 
+function OpaqueRouteDispatcher({ sourceProjects }: { sourceProjects?: Project[] }) {
+  const { token } = useParams<{ token: string }>();
+  const decoded = token ? decodeRouteToken(token) : null;
+
+  if (!decoded) return <NotFoundPage />;
+  if (decoded === '/sobre') return <AboutPage />;
+  if (decoded === '/projetos') return <ProjectsPage sourceProjects={sourceProjects} />;
+  if (decoded === '/pesquisa') return <ResearchPage />;
+  if (decoded === '/contato') return <ContactPage />;
+  if (decoded.startsWith('/projetos/')) {
+    const slug = decoded.slice('/projetos/'.length);
+    return <ProjectDetailPage sourceProjects={sourceProjects} overrideSlug={slug} />;
+  }
+
+  return <NotFoundPage />;
+}
+
 export function AppRoutes({ sourceProjects }: { sourceProjects?: Project[] }) {
   return (
     <MainLayout>
@@ -30,17 +48,10 @@ export function AppRoutes({ sourceProjects }: { sourceProjects?: Project[] }) {
           path={SITE_CONFIG.routes.home}
           element={<HomePage sourceProjects={sourceProjects} />}
         />
-        <Route path={SITE_CONFIG.routes.about} element={<AboutPage />} />
         <Route
-          path={SITE_CONFIG.routes.projects}
-          element={<ProjectsPage sourceProjects={sourceProjects} />}
+          path={SITE_CONFIG.routes.opaquePattern}
+          element={<OpaqueRouteDispatcher sourceProjects={sourceProjects} />}
         />
-        <Route
-          path={SITE_CONFIG.routes.projectDetail}
-          element={<ProjectDetailPage sourceProjects={sourceProjects} />}
-        />
-        <Route path={SITE_CONFIG.routes.research} element={<ResearchPage />} />
-        <Route path={SITE_CONFIG.routes.contact} element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </MainLayout>

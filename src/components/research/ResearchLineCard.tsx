@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Microscope } from 'lucide-react';
 import type { ResearchLine } from '@/domain/types/portfolio';
+import { getProjectDetailRoute } from '@/config/site';
 import { useI18n } from '@/hooks/useI18n';
 import { getProjectById } from '@/services/projects/projectService';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -63,7 +64,7 @@ export function ResearchLineCard({ line }: ResearchLineCardProps) {
               return (
                 <Link
                   key={projId}
-                  to={`/projetos/${project.slug}`}
+                  to={getProjectDetailRoute(project.slug)}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)]"
                 >
                   <span>{l(project.title)}</span>

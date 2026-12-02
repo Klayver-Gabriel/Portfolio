@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Cpu, Eye, Code2, Server, X, FolderGit2 } from 'lucide-react';
 import type { Project, Skill } from '@/domain/types/portfolio';
+import { getProjectDetailRoute, getProjectsFilteredRoute } from '@/config/site';
 import { useI18n } from '@/hooks/useI18n';
 import {
   getRelatedProjectsForSkill,
@@ -138,7 +139,7 @@ export function SkillExplorer({ sourceProjects }: SkillExplorerProps) {
                   {relatedProjects.map((project) => (
                     <Link
                       key={project.id}
-                      to={`/projetos/${project.slug}`}
+                      to={getProjectDetailRoute(project.slug)}
                       className="group flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 transition-colors hover:border-[var(--accent-primary-border)]"
                     >
                       <div>
@@ -165,7 +166,7 @@ export function SkillExplorer({ sourceProjects }: SkillExplorerProps) {
                 </div>
                 <div className="mt-4">
                   <Link
-                    to={`/projetos?tech=${encodeURIComponent(selectedSkill.name)}`}
+                    to={getProjectsFilteredRoute({ tech: selectedSkill.name })}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)]"
                   >
                     <span>{t.skills.filterInCatalog}</span>

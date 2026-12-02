@@ -130,6 +130,8 @@ export const en = {
       'Ready to be configured in the data layer (src/data/profile/profile.ts) without modifying UI components.',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
+    openGmail: 'Open in Gmail',
+    openEmailClient: 'Email app',
     openLink: 'Open',
     languagesNote: 'Working languages',
   },

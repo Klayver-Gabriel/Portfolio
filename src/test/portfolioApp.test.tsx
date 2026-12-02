@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { Project } from '@/domain/types/portfolio';
+import { getProjectDetailRoute, SITE_CONFIG } from '@/config/site';
+import { decodeRouteToken, encodeRoute } from '@/utils/routeCrypto';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { I18nProvider } from '@/hooks/useI18n';
 import { AppRoutes } from '@/App';
@@ -20,7 +22,22 @@ function renderAtRoute(route: string, sourceProjects?: Project[]) {
   );
 }
 
-describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
+describe('Portfolio UI, navigation, theme, i18n, opaque routes, and modularity', () => {
+  it('encodes internal routes into opaque /r/ tokens and rejects tampered tokens', () => {
+    const encodedAbout = encodeRoute('/sobre');
+    const encodedProject = encodeRoute('/projetos/hunter');
+
+    expect(encodedAbout.startsWith('/r/')).toBe(true);
+    expect(encodedAbout).not.toContain('sobre');
+    expect(encodedProject.startsWith('/r/')).toBe(true);
+    expect(encodedProject).not.toContain('hunter');
+    expect(encodedProject).not.toContain('projetos');
+
+    expect(decodeRouteToken(encodedAbout.replace('/r/', ''))).toBe('/sobre');
+    expect(decodeRouteToken(encodedProject.replace('/r/', ''))).toBe('/projetos/hunter');
+    expect(decodeRouteToken('invalid-tampered-token')).toBeNull();
+  });
+
   it('renders home page with featured projects, theme toggle, and language switcher', async () => {
     const user = userEvent.setup();
     renderAtRoute('/');
@@ -29,6 +46,11 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     expect(screen.getByRole('img', { name: 'Klayver Gabriel' })).toBeInTheDocument();
     expect(screen.getByText('Hunter')).toBeInTheDocument();
     expect(screen.getAllByText('KeyMatcher').length).toBeGreaterThan(0);
+
+    // Navigation links use opaque routes without plaintext route slugs
+    const projectsNavLinks = screen.getAllByRole('link', { name: 'Projetos' });
+    expect(projectsNavLinks[0]?.getAttribute('href')).toMatch(/^\/r\//);
+    expect(projectsNavLinks[0]?.getAttribute('href')).not.toContain('projetos');
 
     // Theme toggle switches dark <-> light
     const themeButton = screen.getByRole('button', { name: /Ativar tema claro/i });
@@ -42,9 +64,9 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     expect(screen.getByText('Product Entity Matcher')).toBeInTheDocument();
   });
 
-  it('filters projects dynamically and handles empty search states on /projetos', async () => {
+  it('filters projects dynamically and handles empty search states', async () => {
     const user = userEvent.setup();
-    renderAtRoute('/projetos');
+    renderAtRoute(SITE_CONFIG.routes.projects);
 
     const searchInput = screen.getByPlaceholderText(/Buscar por título/i);
     await user.type(searchInput, 'Deep Learning');
@@ -64,8 +86,8 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     expect(screen.getByText('Hunter')).toBeInTheDocument();
   });
 
-  it('opens project case study pages and hides private repo URLs safely', () => {
-    renderAtRoute('/projetos/segmentacao-medica');
+  it('opens project case study pages via opaque routes and hides private repo URLs', () => {
+    renderAtRoute(getProjectDetailRoute('segmentacao-medica'));
     expect(
       screen.getByRole('heading', {
         level: 1,
@@ -87,12 +109,12 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     expect(skillRegion).toHaveTextContent('Hunter');
   });
 
-  it('renders /sobre, /pesquisa, /contato, and 404 routes cleanly', () => {
-    const { unmount } = renderAtRoute('/sobre');
+  it('renders about, research, contact (with Gmail, mailto, and copy), and 404 routes cleanly', () => {
+    const { unmount } = renderAtRoute(SITE_CONFIG.routes.about);
     expect(screen.getByRole('heading', { level: 1, name: /Sobre Mim/i })).toBeInTheDocument();
     unmount();
 
-    const res2 = renderAtRoute('/pesquisa');
+    const res2 = renderAtRoute(SITE_CONFIG.routes.research);
     expect(
       screen.getByRole('heading', { level: 1, name: /Pesquisa & Experiências/i }),
     ).toBeInTheDocument();
@@ -101,13 +123,23 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     ).toBeInTheDocument();
     res2.unmount();
 
-    const res3 = renderAtRoute('/contato');
+    const res3 = renderAtRoute(SITE_CONFIG.routes.contact);
     expect(screen.getByRole('heading', { level: 1, name: /Contato/i })).toBeInTheDocument();
     expect(screen.getByText('avviolaouclassico@gmail.com')).toBeInTheDocument();
     expect(screen.getByText('curriculo-klayver-gabriel.pdf')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Copiar e-mail/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Abrir no Gmail/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('mail.google.com'),
+    );
+    expect(screen.getByRole('link', { name: /App de e-mail/i })).toHaveAttribute(
+      'href',
+      'mailto:avviolaouclassico@gmail.com',
+    );
     res3.unmount();
 
-    renderAtRoute('/nao-existe');
+    // Unknown or plaintext routes fall through to 404
+    renderAtRoute('/sobre');
     expect(screen.getByText('404')).toBeInTheDocument();
   });
 
@@ -155,11 +187,11 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
 
     const extendedCatalog = [...projectsRegistry, customProject];
 
-    const gallery = renderAtRoute('/projetos', extendedCatalog);
+    const gallery = renderAtRoute(SITE_CONFIG.routes.projects, extendedCatalog);
     expect(screen.getByText('VisionLab Pipeline')).toBeInTheDocument();
     gallery.unmount();
 
-    renderAtRoute('/projetos/new-vision-lab', extendedCatalog);
+    renderAtRoute(getProjectDetailRoute('new-vision-lab'), extendedCatalog);
     expect(
       screen.getByRole('heading', { level: 1, name: 'VisionLab Pipeline' }),
     ).toBeInTheDocument();

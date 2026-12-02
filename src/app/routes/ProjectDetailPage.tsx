@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, CircleDashed, Clock, Layers, ShieldAlert } from 'lucide-react';
 import type { FeatureMaturity, Project } from '@/domain/types/portfolio';
-import { SITE_CONFIG } from '@/config/site';
+import { getProjectDetailRoute, SITE_CONFIG } from '@/config/site';
 import { useI18n } from '@/hooks/useI18n';
 import { useSeo } from '@/hooks/useSeo';
 import {
@@ -347,7 +347,7 @@ export function ProjectDetailPage({
             {otherProjects.map((other) => (
               <Link
                 key={other.id}
-                to={`/projetos/${other.slug}`}
+                to={getProjectDetailRoute(other.slug)}
                 className="surface-card surface-card-interactive rounded-xl p-4"
               >
                 <StatusBadge status={other.status} />

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Layers, Lock, Star } from 'lucide-react';
 import type { Project } from '@/domain/types/portfolio';
+import { getProjectDetailRoute } from '@/config/site';
 import { useI18n } from '@/hooks/useI18n';
 import { getCategoryById } from '@/services/projects/projectService';
 import { Badge } from '@/components/ui/Badge';
@@ -39,7 +40,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <h3 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
           <Link
-            to={`/projetos/${project.slug}`}
+            to={getProjectDetailRoute(project.slug)}
             className="transition-colors hover:text-[var(--accent-primary)] focus-visible:underline"
           >
             {l(project.title)}
@@ -86,7 +87,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
 
           <Link
-            to={`/projetos/${project.slug}`}
+            to={getProjectDetailRoute(project.slug)}
             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)] transition-colors hover:text-[var(--accent-primary-hover)]"
           >
             <span>{t.projects.viewCaseStudy}</span>
