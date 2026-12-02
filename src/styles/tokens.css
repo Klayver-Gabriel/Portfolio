@@ -1,0 +1,74 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0b0f14;
+  --bg-secondary: #10161e;
+  --bg-elevated: #151d28;
+  --bg-elevated-hover: #1b2533;
+  --bg-glass: rgba(11, 15, 20, 0.82);
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #edf2f7;
+  --text-secondary: #9aa8ba;
+  --text-muted: #708094;
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-soft: rgba(56, 189, 248, 0.12);
+  --accent-primary-border: rgba(56, 189, 248, 0.3);
+
+  --status-completed: #2dd4bf;
+  --status-completed-bg: rgba(45, 212, 191, 0.12);
+  --status-progress: #38bdf8;
+  --status-progress-bg: rgba(56, 189, 248, 0.12);
+  --status-experimental: #f59e0b;
+  --status-experimental-bg: rgba(245, 158, 11, 0.12);
+  --status-research: #a78bfa;
+  --status-research-bg: rgba(167, 139, 250, 0.12);
+  --status-planned: #94a3b8;
+  --status-planned-bg: rgba(148, 163, 184, 0.12);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-focus: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-primary);
+
+  --grid-line: rgba(148, 163, 184, 0.045);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --bg-elevated-hover: #f8fafc;
+  --bg-glass: rgba(248, 250, 252, 0.85);
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-soft: rgba(2, 132, 199, 0.09);
+  --accent-primary-border: rgba(2, 132, 199, 0.28);
+
+  --status-completed: #0d9488;
+  --status-completed-bg: rgba(13, 148, 136, 0.1);
+  --status-progress: #0284c7;
+  --status-progress-bg: rgba(2, 132, 199, 0.1);
+  --status-experimental: #d97706;
+  --status-experimental-bg: rgba(217, 119, 6, 0.1);
+  --status-research: #7c3aed;
+  --status-research-bg: rgba(124, 58, 237, 0.1);
+  --status-planned: #475569;
+  --status-planned-bg: rgba(71, 85, 105, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
+  --shadow-focus: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-primary);
+
+  --grid-line: rgba(15, 23, 42, 0.04);
+}
