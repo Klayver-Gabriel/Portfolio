@@ -2,6 +2,36 @@ import type { ResearchLine } from '@/domain/types/portfolio';
 
 export const researchLinesData: ResearchLine[] = [
   {
+    id: 'lasic-xai-research',
+    title: {
+      'pt-BR': 'IA Explicável (XAI) e Fine-Tuning de Modelos em Sistemas Inteligentes',
+      en: 'Explainable AI (XAI) & Model Fine-Tuning in Intelligent Systems',
+    },
+    area: {
+      'pt-BR': 'Inteligência Artificial & Interpretabilidade (LASIC / IFCE)',
+      en: 'Artificial Intelligence & Interpretability (LASIC / IFCE)',
+    },
+    objective: {
+      'pt-BR':
+        'Pesquisar, implementar e validar técnicas de IA Explicável (XAI) aliadas a seleção e fine-tuning de modelos para aumentar a transparência e confiabilidade das predições.',
+      en: 'Research, implement, and validate Explainable AI (XAI) techniques alongside model selection and fine-tuning to improve prediction transparency and reliability.',
+    },
+    description: {
+      'pt-BR':
+        'Investigação conduzida como bolsista de pesquisa no LASIC/IFCE (nov. 2025 – jul. 2026) no projeto Sistema Inteligente Explicável para Gestão de Estoque de Estabelecimentos Food Service.',
+      en: 'Research conducted as a fellow at LASIC/IFCE (Nov 2025 – Jul 2026) on the Explainable Intelligent System for Inventory Management in Food Service Establishments.',
+    },
+    methods: [
+      'Fine-tuning de Modelos',
+      'Ajuste de Hiperparâmetros',
+      'IA Explicável (XAI)',
+      'Validação de Interpretabilidade',
+    ],
+    status: 'completed',
+    relatedProjectIds: ['food-service-xai'],
+    order: 1,
+  },
+  {
     id: 'medical-cnn-segmentation',
     title: {
       'pt-BR': 'Segmentação de Imagens Médicas com CNN e PDI',

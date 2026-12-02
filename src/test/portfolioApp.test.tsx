@@ -104,7 +104,7 @@ describe('Portfolio UI, navigation, theme, i18n, and modularity', () => {
     const res3 = renderAtRoute('/contato');
     expect(screen.getByRole('heading', { level: 1, name: /Contato/i })).toBeInTheDocument();
     expect(screen.getByText('avviolaouclassico@gmail.com')).toBeInTheDocument();
-    expect(screen.getAllByText(/Configuração pendente/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('curriculo-klayver-gabriel.pdf')).toBeInTheDocument();
     res3.unmount();
 
     renderAtRoute('/nao-existe');

@@ -83,7 +83,7 @@ export const keymatcherProject: Project = {
   repositoryVisibility: 'private',
   conceptualDiagramKey: 'keymatcher-contours',
   featured: true,
-  featuredPriority: 4,
+  featuredPriority: 5,
   visibility: 'visible',
   sections: [
     {

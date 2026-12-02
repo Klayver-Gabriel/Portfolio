@@ -80,6 +80,26 @@ export const skillsData: Skill[] = [
     },
     relatedProjectIds: ['product-matcher'],
   },
+  {
+    id: 'xai',
+    name: 'IA Explicável (XAI)',
+    categoryId: 'ai-ml',
+    description: {
+      'pt-BR': 'Pesquisa, implementação e validação de técnicas para interpretabilidade das saídas de modelos de IA.',
+      en: 'Research, implementation, and validation of techniques for AI model output interpretability.',
+    },
+    relatedProjectIds: ['food-service-xai'],
+  },
+  {
+    id: 'fine-tuning',
+    name: 'Fine-tuning',
+    categoryId: 'ai-ml',
+    description: {
+      'pt-BR': 'Seleção, ajuste de hiperparâmetros e fine-tuning de modelos de IA para domínios específicos.',
+      en: 'Selection, hyperparameter configuration, and fine-tuning of AI models for target domains.',
+    },
+    relatedProjectIds: ['food-service-xai'],
+  },
 
   // Visão Computacional e Processamento de Imagens
   {
@@ -226,6 +246,26 @@ export const skillsData: Skill[] = [
       en: 'Vectorized numerical computing applied to image arrays and numerical algorithms.',
     },
     relatedProjectIds: ['keymatcher'],
+  },
+  {
+    id: 'rest-apis',
+    name: 'APIs REST',
+    categoryId: 'software-dev',
+    description: {
+      'pt-BR': 'Projeto e implementação de APIs REST para integração de serviços e modelos de IA.',
+      en: 'Design and implementation of REST APIs integrating backend services and AI models.',
+    },
+    relatedProjectIds: ['food-service-xai', 'hunter'],
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    categoryId: 'software-dev',
+    description: {
+      'pt-BR': 'Modelagem, consultas estruturadas e persistência em bancos relacionais.',
+      en: 'Relational schema modeling, structured querying, and persistence.',
+    },
+    relatedProjectIds: ['hunter', 'product-matcher'],
   },
 
   // Infraestrutura e Ferramentas

@@ -82,7 +82,7 @@ export const medicalSegmentationProject: Project = {
   repositoryVisibility: 'private',
   conceptualDiagramKey: 'medical-segmentation-pipeline',
   featured: true,
-  featuredPriority: 2,
+  featuredPriority: 3,
   visibility: 'visible',
   sections: [
     {

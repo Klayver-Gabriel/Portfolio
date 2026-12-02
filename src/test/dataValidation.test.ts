@@ -9,10 +9,11 @@ describe('Portfolio dataset integrity & confidentiality', () => {
     expect(report.valid).toBe(true);
   });
 
-  it('registers all 5 initial projects with expected friendly slugs', () => {
+  it('registers all projects with expected friendly slugs', () => {
     const slugs = projectsRegistry.map((p) => p.slug).sort();
     expect(slugs).toEqual([
       'extracao-ia',
+      'gestao-estoque-xai',
       'hunter',
       'keymatcher',
       'matcher-de-produtos',

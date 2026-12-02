@@ -4,11 +4,11 @@ export const educationData: Education[] = [
   {
     id: 'bsc-computer-science',
     institution: {
-      'pt-BR': 'Ciência da Computação (Graduação em andamento)',
-      en: 'Computer Science (Undergraduate — In Progress)',
+      'pt-BR': 'IFCE — Instituto Federal do Ceará (Campus Maracanaú)',
+      en: 'IFCE — Federal Institute of Ceará (Maracanaú Campus)',
     },
     degree: {
-      'pt-BR': 'Graduação em Ciência da Computação',
+      'pt-BR': 'Bacharelado em Ciência da Computação',
       en: 'B.Sc. in Computer Science',
     },
     field: {
@@ -16,23 +16,23 @@ export const educationData: Education[] = [
       en: 'Computer Science',
     },
     period: {
-      'pt-BR': 'Em curso',
-      en: 'In progress',
+      'pt-BR': 'Em andamento · Conclusão prevista em 2027',
+      en: 'In progress · Expected graduation in 2027',
     },
     status: 'in_progress',
     description: {
       'pt-BR':
-        'Formação acadêmica em fundamentos da computação, algoritmos, estruturas de dados, engenharia de software, inteligência artificial e processamento digital de imagens, aliada à atuação como pesquisador científico no IFCE.',
-      en: 'Academic training in computing foundations, algorithms, data structures, software engineering, artificial intelligence, and digital image processing, complemented by scientific research at IFCE.',
+        'Formação acadêmica em Ciência da Computação no IFCE - Campus Maracanaú, com atuação complementar como bolsista de pesquisa em Inteligência Artificial e IA Explicável (XAI) no LASIC/IFCE.',
+      en: 'Undergraduate Computer Science degree at IFCE - Maracanaú Campus, complemented by research fellowship experience in Artificial Intelligence and Explainable AI (XAI) at LASIC/IFCE.',
     },
     highlights: {
       'pt-BR': [
-        'Ênfase em Inteligência Artificial, Machine Learning e Visão Computacional.',
-        'Integração entre teoria computacional e pesquisa aplicada.',
+        'Bolsista de Pesquisa em Inteligência Artificial e XAI no Laboratório de Sistemas e Inteligência Computacional (LASIC/IFCE).',
+        'Ênfase em Inteligência Artificial, Deep Learning, Visão Computacional e Engenharia de Software.',
       ],
       en: [
-        'Emphasis on Artificial Intelligence, Machine Learning, and Computer Vision.',
-        'Integration between computing theory and applied scientific research.',
+        'Research Fellow in Artificial Intelligence and XAI at the Laboratory of Systems and Computational Intelligence (LASIC/IFCE).',
+        'Emphasis on Artificial Intelligence, Deep Learning, Computer Vision, and Software Engineering.',
       ],
     },
     order: 1,

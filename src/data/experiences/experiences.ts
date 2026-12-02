@@ -2,40 +2,39 @@ import type { Experience } from '@/domain/types/portfolio';
 
 export const experiencesData: Experience[] = [
   {
-    id: 'ifce-researcher',
+    id: 'lasic-ifce-xai',
     organization: {
-      'pt-BR': 'IFCE — Instituto Federal de Educação, Ciência e Tecnologia do Ceará',
-      en: 'IFCE — Federal Institute of Education, Science and Technology of Ceará',
+      'pt-BR': 'Laboratório de Sistemas e Inteligência Computacional (LASIC / IFCE)',
+      en: 'Laboratory of Systems and Computational Intelligence (LASIC / IFCE)',
     },
     role: {
-      'pt-BR': 'Pesquisador Científico',
-      en: 'Scientific Researcher',
+      'pt-BR': 'Bolsista de Pesquisa em Inteligência Artificial e XAI',
+      en: 'Research Fellow in Artificial Intelligence & Explainable AI (XAI)',
     },
     type: 'research',
     period: {
-      'pt-BR': 'Atuação atual',
-      en: 'Current',
+      'pt-BR': 'nov. 2025 – jul. 2026',
+      en: 'Nov 2025 – Jul 2026',
     },
-    isCurrent: true,
     description: {
       'pt-BR':
-        'Atuação em pesquisa científica aplicada envolvendo Inteligência Artificial, Visão Computacional, Processamento Digital de Imagens e Engenharia de Software.',
-      en: 'Applied scientific research in Artificial Intelligence, Computer Vision, Digital Image Processing, and Software Engineering.',
+        'Atuação no projeto Sistema Inteligente Explicável para Gestão de Estoque de Estabelecimentos Food Service, desenvolvido no âmbito do IFCE.',
+      en: 'Research and development on the Explainable Intelligent System for Inventory Management in Food Service Establishments, conducted at IFCE.',
     },
     responsibilities: {
       'pt-BR': [
-        'Investigação de algoritmos, modelos neurais (como CNNs) e descritores matemáticos para problemas de visão computacional e imagem.',
-        'Estudo comparativo de abordagens, análise de métricas e experimentação sistemática.',
-        'Desenvolvimento de componentes de software para viabilizar pipelines de pesquisa aplicada.',
+        'Estudo, seleção, teste e fine-tuning de modelos de IA, incluindo configuração de hiperparâmetros e integração ao sistema.',
+        'Desenvolvimento de APIs e integração de pipelines em Python.',
+        'Pesquisa, implementação e validação de técnicas de IA explicável (XAI) para aumentar a interpretabilidade das saídas dos modelos.',
       ],
       en: [
-        'Investigation of algorithms, neural models (such as CNNs), and mathematical descriptors for computer vision and imaging problems.',
-        'Comparative evaluation of methods, metric analysis, and systematic experimentation.',
-        'Software component development enabling reproducible applied research pipelines.',
+        'Study, selection, testing, and fine-tuning of AI models, including hyperparameter tuning and system integration.',
+        'Development of Python APIs and system integration workflows.',
+        'Research, implementation, and validation of Explainable AI (XAI) techniques to improve model output interpretability.',
       ],
     },
-    technologies: ['Python', 'Deep Learning', 'Processamento Digital de Imagens', 'NumPy'],
-    relatedProjectIds: ['medical-segmentation', 'keymatcher'],
+    technologies: ['Python', 'Machine Learning', 'IA Explicável (XAI)', 'Fine-tuning', 'APIs REST'],
+    relatedProjectIds: ['food-service-xai'],
     order: 1,
   },
   {

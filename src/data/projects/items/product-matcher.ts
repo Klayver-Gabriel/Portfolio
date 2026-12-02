@@ -72,7 +72,7 @@ export const productMatcherProject: Project = {
   repositoryVisibility: 'private',
   conceptualDiagramKey: 'product-matcher-pipeline',
   featured: true,
-  featuredPriority: 3,
+  featuredPriority: 4,
   visibility: 'visible',
   sections: [
     {

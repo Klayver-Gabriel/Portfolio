@@ -10,12 +10,13 @@ import { projectsRegistry } from '@/data/projects';
 describe('Project & content services', () => {
   it('orders featured projects with Hunter first by priority', () => {
     const featured = getFeaturedProjects();
-    expect(featured.length).toBe(5);
+    expect(featured.length).toBe(6);
     expect(featured[0]?.slug).toBe('hunter');
-    expect(featured[1]?.slug).toBe('segmentacao-medica');
-    expect(featured[2]?.slug).toBe('matcher-de-produtos');
-    expect(featured[3]?.slug).toBe('keymatcher');
-    expect(featured[4]?.slug).toBe('extracao-ia');
+    expect(featured[1]?.slug).toBe('gestao-estoque-xai');
+    expect(featured[2]?.slug).toBe('segmentacao-medica');
+    expect(featured[3]?.slug).toBe('matcher-de-produtos');
+    expect(featured[4]?.slug).toBe('keymatcher');
+    expect(featured[5]?.slug).toBe('extracao-ia');
   });
 
   it('filters projects by category, area, status, technology, and search query', () => {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Cpu, FlaskConical, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Compass, Cpu, FileText, FlaskConical, Mail, ShieldCheck } from 'lucide-react';
 import type { Project } from '@/domain/types/portfolio';
 import { SITE_CONFIG } from '@/config/site';
 import { useI18n } from '@/hooks/useI18n';
@@ -27,6 +27,7 @@ export function HomePage({ sourceProjects }: HomePageProps) {
 
   const githubContact = profile.contacts.find((c) => c.platform === 'github' && c.visible);
   const linkedinContact = profile.contacts.find((c) => c.platform === 'linkedin' && c.visible);
+  const resumeContact = profile.contacts.find((c) => c.platform === 'resume' && c.visible);
 
   useSeo({
     title: profile.isNamePending
@@ -104,6 +105,18 @@ export function HomePage({ sourceProjects }: HomePageProps) {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                 >
                   LinkedIn
+                </a>
+              )}
+
+              {resumeContact?.url && (
+                <a
+                  href={resumeContact.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <FileText className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span>{l(resumeContact.label)}</span>
                 </a>
               )}
             </div>

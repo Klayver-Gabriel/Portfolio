@@ -60,7 +60,7 @@ export const hybridAiExtractionProject: Project = {
   repositoryVisibility: 'private',
   conceptualDiagramKey: 'hybrid-extraction-flow',
   featured: true,
-  featuredPriority: 5,
+  featuredPriority: 6,
   visibility: 'visible',
   sections: [
     {
